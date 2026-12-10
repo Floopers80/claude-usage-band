@@ -30,7 +30,11 @@ export const register: Register = on => {
             const fresh: Limit[] = (['five_hour', 'seven_day'] as const)
               .filter(k => j[k] && typeof j[k].utilization === 'number')
               .map(k => ({ kind: k, percentUsed: j[k].utilization, resetsAt: j[k].resets_at ?? undefined }))
-            if (fresh.length) return void (await update($, limits, () => fresh))
+            if (fresh.length) {
+              await update($, limits, () => fresh)
+              await $.store.set('limits', fresh) // shown at the next session's start
+              return
+            }
           }
         }
       } catch {}
@@ -38,6 +42,8 @@ export const register: Register = on => {
       const u = await $.session.usage()
       await update($, limits, () => [...u.rateLimits]) // new array so the countdown redraws
     }
+    const cached = await $.store.get('limits')
+    if (Array.isArray(cached)) await update($, limits, () => cached as Limit[])
     await refresh()
     $.clock.every(60_000, refresh)
     return next(e)
