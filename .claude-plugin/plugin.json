@@ -1,1 +1,1 @@
-{ "name": "usage-band", "version": "0.1.2", "description": "Shows your Claude subscription usage (5-hour session and weekly) under the prompt, with time until reset", "types": "./types/index.d.ts" }
+{ "name": "usage-band", "version": "0.2.0", "description": "Shows your Claude subscription usage (5-hour and weekly) under the prompt, with a Master prompt button that rewrites your draft with the prompt-master skill (click again to undo)", "types": "./types/index.d.ts" }

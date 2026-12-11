@@ -28,3 +28,7 @@ Answer `y` to add the marketplace, then pick a scope (usually just you). The tex
 
 - The figures come from an undocumented Claude account endpoint. If it changes, the mod falls back to the figures of the current session's last response.
 - In the terminal, the text sits among the mode labels in the prompt footer.
+
+## Master prompt button
+
+A small ✦ at the left of the usage text rewrites the draft in the prompt box with the `prompt-master` skill (it asks for the target tool if the draft does not name one). Nothing is sent. Click again (↺) to restore the original draft. Needs the `prompt-master` skill installed.
