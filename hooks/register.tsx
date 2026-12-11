@@ -8,7 +8,7 @@ const limits = atom({ plugin: 'usage-band', key: 'limits' } as const, [])
 const status = atom({ plugin: 'usage-band', key: 'status' } as const, 'idle' as Status)
 
 const TOOLS = /\b(claude|chatgpt|gpt|cursor|midjourney|gemini|copilot|dall-?e|stable diffusion|sora|suno|perplexity)\b/i
-const OPTIONS = ['Claude', 'ChatGPT', 'Cursor', 'Midjourney', 'Autre']
+const OPTIONS = ['Claude', 'ChatGPT', 'Cursor', 'Midjourney'] // $.ui.ask takes at most 4
 
 let original = ''
 let result = ''
